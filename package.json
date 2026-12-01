@@ -5,6 +5,7 @@
   "scripts": {
     "//": "do not wrap into single quotes - windows doesn't unwrap arg in this case",
     "build": "tsc --build",
+    "clean": "rm packages/*/*.tsbuildinfo && rm -r packages/*/out && rm -r */out",
     "compile": "npm run ci:test:generate && npm run build",
     "lint": "eslint packages test/src --ext .ts,.js",
     "lint-deps": "node ./scripts/checkDeps.js",
