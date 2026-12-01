@@ -47,18 +47,18 @@
 // archive() is @internal and stripped from type declarations by stripInternal:true.
 // Import as namespace then cast to any so vitest's TypeScript transform still resolves
 // the real source exports while TypeScript type-checking is satisfied.
-import * as archiveModule from "app-builder-lib/src/targets/archive"
-import type { ArchiveOptions } from "app-builder-lib/src/targets/archive"
-import { buildBlockMap, BuildBlockMapOptions, ChunkerParams } from "app-builder-lib/src/targets/blockmap/blockmap"
-import { configureDifferentialAwareArchiveOptions } from "app-builder-lib/src/targets/differentialUpdateInfoBuilder"
+import * as archiveModule from "app-builder-lib/targets/archive"
+import type { ArchiveOptions } from "app-builder-lib/targets/archive"
+import { buildBlockMap, BuildBlockMapOptions, ChunkerParams } from "app-builder-lib/targets/blockmap/blockmap"
+import { configureDifferentialAwareArchiveOptions } from "app-builder-lib/targets/differentialUpdateInfoBuilder"
 // load the package entry first: importing NsisTarget on its own enters the platformPackager <-> index
 // import cycle mid-way and LinuxPackager then extends an undefined PlatformPackager
 import "app-builder-lib/src"
-import { createAppPackageArchiveOptions, STORED_ASAR_PATH } from "app-builder-lib/src/targets/nsis/NsisTarget"
-import { dynamicImport } from "app-builder-lib/src/util/dynamicImport"
+import { createAppPackageArchiveOptions, STORED_ASAR_PATH } from "app-builder-lib/targets/nsis/NsisTarget"
+import { dynamicImport } from "app-builder-lib/util/dynamicImport"
 import { BlockMap } from "builder-util-runtime"
-import { computeOperations, OperationKind } from "electron-updater/src/differentialDownloader/downloadPlanBuilder"
-import { Logger } from "electron-updater/src/types"
+import { computeOperations, OperationKind } from "electron-updater/differentialDownloader/downloadPlanBuilder"
+import { Logger } from "electron-updater/types"
 import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"

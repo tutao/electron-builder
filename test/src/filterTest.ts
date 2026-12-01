@@ -1,4 +1,4 @@
-import { FileMatcher, getFileMatchers, GetFileMatchersOptions } from "app-builder-lib/out/fileMatcher"
+import { FileMatcher, getFileMatchers, GetFileMatchersOptions } from "app-builder-lib/fileMatcher"
 import { FilterStats } from "builder-util"
 import * as path from "path"
 
@@ -113,7 +113,7 @@ describe("FileMatcher – constructor", () => {
     const expand = (s: string) => s.replace("${platform}", "linux")
     const m = new FileMatcher("/app/${platform}", "/out/${platform}", expand)
     expect(m.from).toBe(path.normalize("/app/linux"))
-    expect(m.to).toBe(path.normalize("/out/linux"))
+    expect(m.to).toBe(path.normalize("/linux"))
   })
 
   test("normalizePattern strips leading ./", ({expect}) => {

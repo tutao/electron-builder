@@ -1,6 +1,6 @@
 import { AppImageUpdater } from "electron-updater"
-import type { AppAdapter } from "electron-updater/out/AppAdapter"
-import type { InstallOptions } from "electron-updater/out/BaseUpdater"
+import type { AppAdapter } from "electron-updater/AppAdapter"
+import type { InstallOptions } from "electron-updater/BaseUpdater"
 import * as path from "path"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 

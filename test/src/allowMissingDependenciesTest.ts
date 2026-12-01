@@ -2,7 +2,7 @@ import { LogMessageByKey, ModuleManager } from "app-builder-lib/src/node-module-
 import { NpmNodeModulesCollector } from "app-builder-lib/src/node-module-collector/npmNodeModulesCollector"
 import { PM } from "app-builder-lib/src/node-module-collector/packageManager"
 import type { NpmDependency } from "app-builder-lib/src/node-module-collector/types"
-import { collectNodeModulesWithLogging, enforceAllowMissingDependencies } from "app-builder-lib/src/util/appFileCopier"
+import { collectNodeModulesWithLogging, enforceAllowMissingDependencies } from "app-builder-lib/util/appFileCopier"
 import { log } from "builder-util"
 import * as fse from "fs-extra"
 import * as path from "path"

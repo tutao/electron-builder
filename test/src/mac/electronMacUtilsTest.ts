@@ -1,5 +1,5 @@
 import { expect } from "vitest"
-import { configureLocalhostAts } from "app-builder-lib/out/electron/electronMacUtils"
+import { configureLocalhostAts } from "app-builder-lib/electron/electronMacUtils"
 
 describe("electronMacUtils", () => {
   describe("configureLocalhostAts", () => {

@@ -1,9 +1,9 @@
 import * as get from "@electron/get"
-import { CacheState } from "app-builder-lib/out/util/cacheState"
-import { ArtifactDownloadOptions, buildElectronArtifactConfig, defaultElectronGetCacheRoot, downloadBuilderToolset, downloadElectronArtifact, ElectronDownloadOptions, ElectronGetOptions, getBinariesMirrorUrl, getCacheDirectory, parseChecksumFile, resolveSeededChecksums, } from "app-builder-lib/out/util/electronGet"
+import { CacheState } from "app-builder-lib/util/cacheState"
+import { ArtifactDownloadOptions, buildElectronArtifactConfig, defaultElectronGetCacheRoot, downloadBuilderToolset, downloadElectronArtifact, ElectronDownloadOptions, ElectronGetOptions, getBinariesMirrorUrl, getCacheDirectory, parseChecksumFile, resolveSeededChecksums, } from "app-builder-lib/util/electronGet"
 // parseExpectedChecksum is marked @internal, so it is stripped from the published .d.ts —
 // import the implementation directly like extractArchiveTest does for isSafeExtractPath.
-import * as electronGetInternal from "app-builder-lib/src/util/electronGet"
+import * as electronGetInternal from "app-builder-lib/util/electronGet"
 import { exec } from "builder-util"
 import * as crypto from "crypto"
 import * as fs from "fs/promises"
@@ -373,7 +373,7 @@ describe("downloadBuilderToolset", {sequential: true}, () => {
     // instance cold in CI, so it re-resolved 7za AFTER the mirror was stubbed and downloaded our
     // fixture bytes as "7zip-<platform>.tar.gz", failing the toolset checksum. The env var is read
     // from process.env at call time by every instance, making resolution instance-agnostic.
-    const {getPath7za} = await import("app-builder-lib/out/toolsets/7zip")
+    const {getPath7za} = await import("app-builder-lib/toolsets/7zip")
     const cmd7za = await getPath7za()
     vi.stubEnv("ELECTRON_BUILDER_7ZIP_PATH", cmd7za)
 

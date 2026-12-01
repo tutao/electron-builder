@@ -1,5 +1,5 @@
 import { InvalidConfigurationError } from "builder-util"
-import { resolveSigningHashAlgorithms } from "app-builder-lib/src/codeSign/windowsSignToolManager"
+import { resolveSigningHashAlgorithms } from "app-builder-lib/codeSign/windowsSignToolManager"
 import { describe, expect, test } from "vitest"
 
 type Configured = Parameters<typeof resolveSigningHashAlgorithms>[1]

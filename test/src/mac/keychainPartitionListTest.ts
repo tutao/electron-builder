@@ -7,7 +7,7 @@ vi.mock("builder-util", async () => {
   return { ...actual, exec: vi.fn().mockResolvedValue("") }
 })
 
-import { createKeychain } from "app-builder-lib/src/codeSign/macCodeSign"
+import { createKeychain } from "app-builder-lib/codeSign/macCodeSign"
 import { exec, TmpDir } from "builder-util"
 import { outputFile } from "fs-extra"
 import { rm } from "node:fs/promises"

@@ -1,12 +1,11 @@
-import { BlockMapDataHolder, createHttpError, DigestTransform, HttpExecutor, configureRequestUrl, configureRequestOptions } from "builder-util-runtime"
-import { BlockMap } from "builder-util-runtime/out/blockMapApi"
-import { close, open } from "fs-extra"
+import { BlockMapDataHolder, CancellationToken, configureRequestOptions, configureRequestUrl, createHttpError, DigestTransform, HttpExecutor, ProgressInfo, } from "builder-util-runtime"
+import { BlockMap } from "builder-util-runtime/blockMapApi"
 import { createWriteStream } from "fs"
+import { close, open } from "fs-extra"
 import { OutgoingHttpHeaders, RequestOptions } from "http"
-import { ProgressInfo, CancellationToken } from "builder-util-runtime"
+import { URL } from "url"
 import { Logger } from "../types"
 import { copyData } from "./DataSplitter"
-import { URL } from "url"
 import { computeOperations, Operation, OperationKind } from "./downloadPlanBuilder"
 import { checkIsRangesSupported, executeTasksUsingMultipleRangeRequests, RangeRequestTarget, requestRange } from "./multipleRangeDownloader"
 import { ProgressDifferentialDownloadCallbackTransform, ProgressDifferentialDownloadInfo } from "./ProgressDifferentialDownloadCallbackTransform"
@@ -72,7 +71,8 @@ export abstract class DifferentialDownloader {
       const length = operation.end - operation.start
       if (operation.kind === OperationKind.DOWNLOAD) {
         downloadSize += length
-      } else {
+      }
+      else {
         copySize += length
       }
     }
@@ -107,10 +107,12 @@ export abstract class DifferentialDownloader {
             // closeFiles never throw error, but just to be sure
             try {
               this.logger.error(`cannot close files: ${closeFilesError}`)
-            } catch (errorOnLog) {
+            }
+            catch (errorOnLog) {
               try {
                 console.error(errorOnLog)
-              } catch (_ignored) {
+              }
+              catch (_ignored) {
                 // ok, give up and ignore error
               }
             }
@@ -124,10 +126,10 @@ export abstract class DifferentialDownloader {
 
   private async doDownloadFile(tasks: Array<Operation>, fdList: Array<OpenedFile>): Promise<any> {
     const oldFileFd = await open(this.options.oldFile, "r")
-    fdList.push({ descriptor: oldFileFd, path: this.options.oldFile })
+    fdList.push({descriptor: oldFileFd, path: this.options.oldFile})
     const newFileFd = await open(this.options.newFile, "w")
-    fdList.push({ descriptor: newFileFd, path: this.options.newFile })
-    const fileOut = createWriteStream(this.options.newFile, { fd: newFileFd })
+    fdList.push({descriptor: newFileFd, path: this.options.newFile})
+    const fileOut = createWriteStream(this.options.newFile, {fd: newFileFd})
     await new Promise((resolve, reject) => {
       const streams: Array<any> = []
 
@@ -165,7 +167,8 @@ export abstract class DifferentialDownloader {
           fdList.splice(1, 1)
           try {
             digestTransform.validate()
-          } catch (e: any) {
+          }
+          catch (e: any) {
             reject(e)
             return
           }
@@ -181,7 +184,8 @@ export abstract class DifferentialDownloader {
         stream.on("error", reject)
         if (lastStream == null) {
           lastStream = stream
-        } else {
+        }
+        else {
           lastStream = lastStream.pipe(stream)
         }
       }
@@ -199,7 +203,7 @@ export abstract class DifferentialDownloader {
       this.logger.info(`Differential download: ${this.options.newUrl}`)
 
       // once a request is redirected, the remaining ranges are requested from the redirect target
-      const target: RangeRequestTarget = { options: this.createRequestOptions() }
+      const target: RangeRequestTarget = {options: this.createRequestOptions()}
 
       w = (index: number): void => {
         if (index >= tasks.length) {
@@ -237,7 +241,7 @@ export abstract class DifferentialDownloader {
           response => {
             response.on("error", reject)
             // requestRange follows redirects (Electron reports them as events), so a 3xx is not expected here
-            const { statusCode } = response
+            const {statusCode} = response
             if (typeof statusCode === "number" && statusCode >= 400) {
               // nothing more is read from a rejected response, and the remaining ranges are not requested
               response.destroy()
@@ -261,7 +265,8 @@ export abstract class DifferentialDownloader {
               if (++downloadOperationCount === 100) {
                 downloadOperationCount = 0
                 setTimeout(() => w(index), 1000)
-              } else {
+              }
+              else {
                 w(index)
               }
             })
@@ -292,7 +297,7 @@ export abstract class DifferentialDownloader {
     return new Promise((resolve, reject) => {
       requestRange(
         this,
-        { options: this.createRequestOptions() },
+        {options: this.createRequestOptions()},
         range,
         response => {
           // before the check: a response it rejects can still emit an error, which unhandled would be an uncaught exception

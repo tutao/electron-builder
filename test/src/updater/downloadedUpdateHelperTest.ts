@@ -1,14 +1,14 @@
-import { createTempUpdateFile, DownloadedUpdateHelper } from "electron-updater/out/DownloadedUpdateHelper"
+import { createTempUpdateFile, DownloadedUpdateHelper } from "electron-updater/DownloadedUpdateHelper"
 import { outputFile, outputJson, pathExists } from "fs-extra"
 import { mkdtemp, rm } from "fs/promises"
 import { createHash } from "crypto"
 import { tmpdir } from "os"
 import * as path from "path"
 import { afterEach, beforeEach, describe, expect, test } from "vitest"
-import type { Logger } from "electron-updater/out/types"
+import type { Logger } from "electron-updater/types"
 import type { UpdateFileInfo, UpdateInfo } from "builder-util-runtime"
 import { load } from "js-yaml"
-import type { ResolvedUpdateFileInfo } from "electron-updater/out/types"
+import type { ResolvedUpdateFileInfo } from "electron-updater/types"
 
 function makeLogger(): Logger & { infos: string[]; warns: string[] } {
   const infos: string[] = []

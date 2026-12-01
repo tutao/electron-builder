@@ -1,5 +1,5 @@
 import { CancellationToken } from "builder-util-runtime"
-import { ElectronHttpExecutor } from "electron-updater/src/electronHttpExecutor"
+import { ElectronHttpExecutor } from "electron-updater/electronHttpExecutor"
 import { EventEmitter } from "events"
 import type { RequestOptions } from "http"
 import { PassThrough } from "stream"

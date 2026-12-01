@@ -1,5 +1,5 @@
 import { Platform } from "app-builder-lib"
-import { createUpdateInfoTasks, UpdateInfoFileTask, writeUpdateInfoFiles } from "app-builder-lib/out/publish/updateInfoBuilder"
+import { createUpdateInfoTasks, UpdateInfoFileTask, writeUpdateInfoFiles } from "app-builder-lib/publish/updateInfoBuilder"
 import { Arch } from "builder-util"
 import * as fsp from "fs/promises"
 import { load as yamlLoad } from "js-yaml"

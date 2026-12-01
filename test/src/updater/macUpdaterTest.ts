@@ -1,5 +1,5 @@
 import { configureRequestOptionsFromUrl, GenericServerOptions } from "builder-util-runtime"
-import { MacUpdater } from "electron-updater/out/MacUpdater"
+import { MacUpdater } from "electron-updater/MacUpdater"
 import { EventEmitter } from "events"
 import { assertThat } from "../helpers/fileAssert"
 import { createTestAppAdapter, httpExecutor, trackEvents, tuneTestUpdater, writeUpdateConfig } from "../helpers/updaterTestUtil"

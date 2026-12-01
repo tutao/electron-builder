@@ -1,6 +1,6 @@
 import { CancellationToken, UpdateInfo } from "builder-util-runtime"
-import { Provider, ProviderRuntimeOptions } from "electron-updater/src/providers/Provider"
-import { ResolvedUpdateFileInfo } from "electron-updater/src/types"
+import { Provider, ProviderRuntimeOptions } from "electron-updater/providers/Provider"
+import { ResolvedUpdateFileInfo } from "electron-updater/types"
 import { OutgoingHttpHeaders } from "http"
 import { URL } from "url"
 import { MockInstance, afterEach, beforeEach, vi } from "vitest"

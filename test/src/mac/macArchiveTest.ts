@@ -1,6 +1,6 @@
-import { getPath7za } from "app-builder-lib/src/toolsets/7zip"
+import { getPath7za } from "app-builder-lib/toolsets/7zip"
 import { Arch, exec } from "builder-util"
-import { parseXml } from "builder-util-runtime/out/xml"
+import { parseXml } from "builder-util-runtime/xml"
 import { Platform } from "electron-builder"
 import { outputFile } from "fs-extra"
 import * as fs from "fs/promises"

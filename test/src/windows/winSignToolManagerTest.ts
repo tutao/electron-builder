@@ -1,6 +1,6 @@
 import { WindowsSignToolManager } from "app-builder-lib"
-import { WindowsSignOptions } from "app-builder-lib/out/codeSign/windowsCodeSign"
-import { FileCodeSigningInfo, WindowsSignTaskConfiguration } from "app-builder-lib/out/codeSign/windowsSignToolManager"
+import { WindowsSignOptions } from "app-builder-lib/codeSign/windowsCodeSign"
+import { FileCodeSigningInfo, WindowsSignTaskConfiguration } from "app-builder-lib/codeSign/windowsSignToolManager"
 import { log } from "builder-util"
 import { mkdtemp, rm, writeFile } from "fs/promises"
 import { tmpdir } from "os"

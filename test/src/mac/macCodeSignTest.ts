@@ -1,4 +1,4 @@
-import { createKeychain, removeKeychain } from "app-builder-lib/out/codeSign/macCodeSign"
+import { createKeychain, removeKeychain } from "app-builder-lib/codeSign/macCodeSign"
 import { removePassword, TmpDir } from "builder-util"
 import { MAC_CSC_LINK } from "../helpers/codeSignData"
 import { afterEach } from "vitest"

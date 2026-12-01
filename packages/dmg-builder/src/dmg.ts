@@ -1,6 +1,6 @@
 import { DmgOptions, findIdentity, isSignAllowed, Target } from "app-builder-lib"
-import { MacPackager } from "app-builder-lib/out/macPackager"
-import { createBlockmap } from "app-builder-lib/out/targets/differentialUpdateInfoBuilder"
+import { MacPackager } from "app-builder-lib/macPackager"
+import { createBlockmap } from "app-builder-lib/targets/differentialUpdateInfoBuilder"
 import { Arch, exec, getArchSuffix, InvalidConfigurationError, isEmptyOrSpaces, sanitizeFileName } from "builder-util"
 import { release as getOsRelease } from "os"
 import * as path from "path"

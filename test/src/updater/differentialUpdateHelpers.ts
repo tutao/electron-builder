@@ -1,5 +1,5 @@
 import { Arch, Configuration, Platform } from "app-builder-lib"
-import { ToolsetConfig } from "app-builder-lib/src/configuration"
+import { ToolsetConfig } from "app-builder-lib/configuration"
 import { getArchSuffix } from "builder-util"
 import { GenericServerOptions, Nullish } from "builder-util-runtime"
 import { AppImageUpdater, BaseUpdater, MacUpdater } from "electron-updater"

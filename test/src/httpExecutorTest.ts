@@ -7,8 +7,8 @@ import {
   isSensitiveFieldName,
   hashSensitiveValue,
   REDACTED_VALUE,
-} from "builder-util-runtime/src/httpExecutor"
-import { CancellationToken } from "builder-util-runtime/src/CancellationToken"
+} from "builder-util-runtime/httpExecutor"
+import { CancellationToken } from "builder-util-runtime/CancellationToken"
 import { createHash } from "crypto"
 import { Agent, ClientRequest, IncomingMessage, RequestListener, RequestOptions, Server, ServerResponse, createServer, request as httpRequest } from "http"
 import { AddressInfo } from "net"

@@ -1,5 +1,5 @@
 import { ToolsetConfig } from "app-builder-lib"
-import { ParallelsVmManager } from "app-builder-lib/out/vm/ParallelsVm"
+import { ParallelsVmManager } from "app-builder-lib/vm/ParallelsVm"
 import { copyFileSync, unlinkSync } from "fs"
 import { tmpdir } from "os"
 import { Arch, Configuration } from "electron-builder"

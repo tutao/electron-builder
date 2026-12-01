@@ -9,7 +9,7 @@ vi.mock("fs-extra", async () => ({
   ...(await vi.importActual<typeof import("fs-extra")>("fs-extra")),
   chmod: vi.fn().mockResolvedValue(undefined),
 }))
-vi.mock("app-builder-lib/src/util/electronGet", () => ({
+vi.mock("app-builder-lib/util/electronGet", () => ({
   downloadBuilderToolset: vi.fn(),
 }))
 

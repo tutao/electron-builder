@@ -1,4 +1,4 @@
-import { getCacheDirectory } from "app-builder-lib/out/util/electronGet"
+import { getCacheDirectory } from "app-builder-lib/util/electronGet"
 import { log } from "builder-util"
 import { access, constants, rm } from "fs/promises"
 import { createInterface } from "readline/promises"

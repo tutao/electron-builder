@@ -5,7 +5,7 @@ import * as path from "path"
 import * as zlib from "zlib"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { BlockMapDataHolder } from "builder-util-runtime"
-import { BlockMapRegion, BuildBlockMapOptions, buildBlockMap, ChunkerParams, DEFAULT_CHUNKER } from "app-builder-lib/out/targets/blockmap/blockmap"
+import { BlockMapRegion, BuildBlockMapOptions, buildBlockMap, ChunkerParams, DEFAULT_CHUNKER } from "app-builder-lib/targets/blockmap/blockmap"
 
 let tmpDir: string
 
@@ -133,7 +133,7 @@ describe("buildBlockMap", () => {
 
   it("chunk checksums match BLAKE2b-18 of chunk content", async () => {
     const blake2bPath = require.resolve("@noble/hashes/blake2.js", {
-      paths: [require.resolve("app-builder-lib/out/targets/blockmap/blockmap")],
+      paths: [require.resolve("app-builder-lib/targets/blockmap/blockmap")],
     })
     const { blake2b } = require(blake2bPath) as typeof import("@noble/hashes/blake2.js")
     const data = makeTestData(50_000)
@@ -529,7 +529,7 @@ describe("buildBlockMap — regions", () => {
 
     // Every checksum is BLAKE2b-18 of the block bytes, regions included
     const blake2bPath = require.resolve("@noble/hashes/blake2.js", {
-      paths: [path.resolve(__dirname, "../../packages/app-builder-lib/src/targets/blockmap")],
+      paths: [path.resolve(__dirname, "../../packages/app-builder-lib/targets/blockmap")],
     })
     const { blake2b } = require(blake2bPath) as typeof import("@noble/hashes/blake2.js")
     let offset = 0

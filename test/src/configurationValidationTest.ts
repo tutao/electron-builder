@@ -1,4 +1,4 @@
-import { validateConfiguration } from "app-builder-lib/out/util/config/config"
+import { validateConfiguration } from "app-builder-lib/util/config/config"
 import { Arch, DebugLogger } from "builder-util"
 import { Configuration, Platform } from "electron-builder"
 import { app, appThrows, linuxDirTarget } from "./helpers/packTester"

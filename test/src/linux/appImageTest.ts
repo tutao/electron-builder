@@ -1,6 +1,6 @@
 import { Platform } from "app-builder-lib/src"
-import { validateCriticalPathString } from "app-builder-lib/src/targets/appimage/appImageUtil"
-import { copyMimeTypes } from "app-builder-lib/src/targets/appimage/appLauncher"
+import { validateCriticalPathString } from "app-builder-lib/targets/appimage/appImageUtil"
+import { copyMimeTypes } from "app-builder-lib/targets/appimage/appLauncher"
 import { Arch, InvalidConfigurationError, TmpDir } from "builder-util"
 import { execSync, spawnSync } from "child_process"
 import * as fs from "fs-extra"

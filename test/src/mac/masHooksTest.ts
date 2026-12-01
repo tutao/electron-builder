@@ -1,4 +1,4 @@
-import { PlatformType } from "app-builder-lib/out/mac/MacTargetHelper"
+import { PlatformType } from "app-builder-lib/mac/MacTargetHelper"
 import { log } from "builder-util"
 import { Arch, Platform } from "electron-builder"
 import * as path from "path"

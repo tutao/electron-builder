@@ -29,7 +29,7 @@ export interface FileStats {
   >
 }
 
-interface SmartCache {
+export interface SmartCache {
   tests: Record<string, TestStats>
   files: Record<string, FileStats>
 }

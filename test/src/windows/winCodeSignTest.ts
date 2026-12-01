@@ -1,6 +1,6 @@
 import { ToolInfo, WindowsSignToolManager, WinPackager } from "app-builder-lib"
-import { CustomWindowsSign } from "app-builder-lib/out/codeSign/windowsSignToolManager"
-import { Configuration, ToolsetConfig } from "app-builder-lib/out/configuration"
+import { CustomWindowsSign } from "app-builder-lib/codeSign/windowsSignToolManager"
+import { Configuration, ToolsetConfig } from "app-builder-lib/configuration"
 import { AsyncTaskManager } from "builder-util"
 import { parseDn } from "builder-util-runtime"
 import { Arch, DIR_TARGET, Packager, Platform, Target } from "electron-builder"

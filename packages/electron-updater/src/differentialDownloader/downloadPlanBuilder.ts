@@ -1,4 +1,4 @@
-import { BlockMap, BlockMapFile } from "builder-util-runtime/out/blockMapApi"
+import { BlockMap, BlockMapFile } from "builder-util-runtime/blockMapApi"
 import { Logger } from "../types"
 
 export enum OperationKind {

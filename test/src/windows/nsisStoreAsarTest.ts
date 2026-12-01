@@ -6,8 +6,8 @@ import { afterEach, beforeEach, vi } from "vitest"
 // load the package entry first: importing NsisTarget on its own enters the platformPackager <-> index
 // import cycle mid-way and LinuxPackager then extends an undefined PlatformPackager
 import "app-builder-lib/src"
-import { locateStoredMemberRegions } from "app-builder-lib/src/targets/differentialUpdateInfoBuilder"
-import { NsisTarget } from "app-builder-lib/src/targets/nsis/NsisTarget"
+import { locateStoredMemberRegions } from "app-builder-lib/targets/differentialUpdateInfoBuilder"
+import { NsisTarget } from "app-builder-lib/targets/nsis/NsisTarget"
 
 let tmpDir: string
 

@@ -1,9 +1,9 @@
 #! /usr/bin/env node
 
 import { AppInfo, CancellationToken, checkBuildRequestOptions, Packager, PackagerOptions, PublishManager, PublishOptions } from "app-builder-lib"
-import { Publish } from "app-builder-lib/out/core"
-import { computeSafeArtifactNameIfNeeded } from "app-builder-lib/out/platformPackager"
-import { getConfig } from "app-builder-lib/out/util/config/config"
+import { Publish } from "app-builder-lib/core"
+import { computeSafeArtifactNameIfNeeded } from "app-builder-lib/platformPackager"
+import { getConfig } from "app-builder-lib/util/config/config"
 import { archFromString, InvalidConfigurationError, log, UploadTask } from "builder-util"
 import { PublishPolicy } from "electron-publish"
 import * as path from "path"

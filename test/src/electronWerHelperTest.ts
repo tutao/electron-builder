@@ -1,6 +1,6 @@
 import { Platform } from "app-builder-lib"
-import { beforeCopyExtraFiles, renameWindowsWerHelperIfNeeded } from "app-builder-lib/out/electron/ElectronFramework"
-import { BeforeCopyExtraFilesOptions } from "app-builder-lib/out/Framework"
+import { beforeCopyExtraFiles, renameWindowsWerHelperIfNeeded } from "app-builder-lib/electron/ElectronFramework"
+import { BeforeCopyExtraFilesOptions } from "app-builder-lib/Framework"
 import { mkdir, readdir, writeFile } from "fs/promises"
 import * as path from "path"
 import { TmpDir } from "temp-file"

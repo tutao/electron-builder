@@ -1,4 +1,4 @@
-import { newUrlFromBase } from "electron-updater/out/util"
+import { newUrlFromBase } from "electron-updater/util"
 import { URL } from "url"
 
 test("newUrlFromBase", ({ expect }) => {

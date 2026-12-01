@@ -1,6 +1,6 @@
 import { TmpDir } from "builder-util"
 import { CancellationToken } from "builder-util-runtime"
-import { ElectronHttpExecutor } from "electron-updater/src/electronHttpExecutor"
+import { ElectronHttpExecutor } from "electron-updater/electronHttpExecutor"
 import { EventEmitter } from "events"
 import fsExtra from "fs-extra"
 import type { RequestOptions } from "http"

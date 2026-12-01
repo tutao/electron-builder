@@ -1,10 +1,10 @@
 // archive() is @internal and stripped from type declarations by stripInternal:true.
 // Import as namespace then cast to any so vitest's TypeScript transform still resolves
 // the real source exports while TypeScript type-checking is satisfied.
-import * as archiveModule from "app-builder-lib/src/targets/archive"
-import { buildBlockMap } from "app-builder-lib/src/targets/blockmap/blockmap"
-import { findPreparedVerbatimRange, findVerbatimRange, prepareVerbatimNeedle } from "app-builder-lib/src/targets/blockmap/verbatimRange"
-import { locateStoredMemberRegions, STORED_MEMBER_CHUNKER } from "app-builder-lib/src/targets/differentialUpdateInfoBuilder"
+import * as archiveModule from "app-builder-lib/targets/archive"
+import { buildBlockMap } from "app-builder-lib/targets/blockmap/blockmap"
+import { findPreparedVerbatimRange, findVerbatimRange, prepareVerbatimNeedle } from "app-builder-lib/targets/blockmap/verbatimRange"
+import { locateStoredMemberRegions, STORED_MEMBER_CHUNKER } from "app-builder-lib/targets/differentialUpdateInfoBuilder"
 import { log } from "builder-util"
 import * as fs from "fs/promises"
 import * as os from "os"

@@ -1,5 +1,5 @@
 import * as path from "path"
-import { getDestinationPath } from "app-builder-lib/src/util/appFileCopier"
+import { getDestinationPath } from "app-builder-lib/util/appFileCopier"
 
 const fileSet = {
   src: path.resolve("source"),

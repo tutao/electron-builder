@@ -1,10 +1,10 @@
 import type { Configuration } from "app-builder-lib"
-import type { Defines } from "app-builder-lib/src/targets/nsis/Defines"
+import type { Defines } from "app-builder-lib/targets/nsis/Defines"
 // load the package entry first: importing NsisTarget on its own enters the platformPackager <-> index
 // import cycle mid-way and LinuxPackager then extends an undefined PlatformPackager
 import "app-builder-lib/src"
-import { NsisTarget } from "app-builder-lib/src/targets/nsis/NsisTarget"
-import { AppPackageHelper, CopyElevateHelper } from "app-builder-lib/src/targets/nsis/nsisUtil"
+import { NsisTarget } from "app-builder-lib/targets/nsis/NsisTarget"
+import { AppPackageHelper, CopyElevateHelper } from "app-builder-lib/targets/nsis/nsisUtil"
 import { Arch, exists, log } from "builder-util"
 import * as fs from "fs/promises"
 import * as os from "os"
@@ -17,8 +17,8 @@ import { afterEach, beforeEach, vi } from "vitest"
 // format NsisTarget requests is recorded without needing the toolset.
 
 const archive = vi.hoisted(() => vi.fn())
-vi.mock("app-builder-lib/src/targets/archive", async importOriginal => ({
-  ...(await importOriginal<typeof import("app-builder-lib/src/targets/archive")>()),
+vi.mock("app-builder-lib/targets/archive", async importOriginal => ({
+  ...(await importOriginal<typeof import("app-builder-lib/targets/archive")>()),
   archive,
 }))
 

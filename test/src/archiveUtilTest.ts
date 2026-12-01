@@ -1,9 +1,9 @@
 // archive() is @internal and stripped from type declarations by stripInternal:true.
 // Import as namespace then cast to any so vitest's TypeScript transform still resolves
 // the real source exports while TypeScript type-checking is satisfied.
-import * as archiveModule from "app-builder-lib/src/targets/archive"
-import { configureDifferentialAwareArchiveOptions } from "app-builder-lib/src/targets/differentialUpdateInfoBuilder"
-import { Platform } from "app-builder-lib/src/core"
+import * as archiveModule from "app-builder-lib/targets/archive"
+import { configureDifferentialAwareArchiveOptions } from "app-builder-lib/targets/differentialUpdateInfoBuilder"
+import { Platform } from "app-builder-lib/core"
 
 const { archive, compute7zCompressArgs, shouldPreserveSymlinks } = archiveModule as any
 import * as fs from "fs/promises"
@@ -359,7 +359,7 @@ describe.runIf(process.platform !== "win32")("archive() symlink preservation", {
     // Extract with the same 7za toolset binary and verify the symlink survived
     const extractDir = path.join(tmpDir, "extracted7z")
     await fs.mkdir(extractDir, { recursive: true })
-    const { getPath7za } = await import("app-builder-lib/src/toolsets/7zip")
+    const { getPath7za } = await import("app-builder-lib/toolsets/7zip")
     const { exec: cpExec } = await import("child_process")
     const { promisify } = await import("util")
     const execAsync = promisify(cpExec)
@@ -612,7 +612,7 @@ describe("archive() storedPaths", { sequential: true }, () => {
 
     const extractDir = path.join(tmpDir, "extracted-stored-symlink")
     await fs.mkdir(extractDir, { recursive: true })
-    const { getPath7za } = await import("app-builder-lib/src/toolsets/7zip")
+    const { getPath7za } = await import("app-builder-lib/toolsets/7zip")
     const { exec: cpExec } = await import("child_process")
     const { promisify } = await import("util")
     await promisify(cpExec)(`"${await getPath7za()}" x -o"${extractDir}" "${outFile}"`)
@@ -638,7 +638,7 @@ describe("archive() storedPaths", { sequential: true }, () => {
 // them) depend on the build host's CPU count.
 describe("archive() LZMA2 block size", () => {
   async function pack7z(src: string, outFile: string, options: archiveModule.ArchiveOptions, threads: number): Promise<Buffer> {
-    const { getPath7za } = await import("app-builder-lib/src/toolsets/7zip")
+    const { getPath7za } = await import("app-builder-lib/toolsets/7zip")
     const { execFile } = await import("child_process")
     const { promisify } = await import("util")
     const args = compute7zCompressArgs("7z", options)

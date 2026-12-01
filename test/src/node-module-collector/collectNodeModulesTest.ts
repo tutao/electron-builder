@@ -1,8 +1,8 @@
 import { describe, test, vi } from "vitest"
 import { log } from "builder-util"
-import { collectionMatchesAppDependencies, resolveFirstMatchingCollection } from "app-builder-lib/src/util/appFileCopier"
+import { collectionMatchesAppDependencies, resolveFirstMatchingCollection } from "app-builder-lib/util/appFileCopier"
 import { PM } from "app-builder-lib/src/node-module-collector/packageManager"
-import type { NodeModuleInfo } from "app-builder-lib/src/util/packageDependencies"
+import type { NodeModuleInfo } from "app-builder-lib/util/packageDependencies"
 import type { ModuleManager } from "app-builder-lib/src/node-module-collector/moduleManager"
 
 // ---------------------------------------------------------------------------
