@@ -2,7 +2,22 @@
   "files": [],
   "references": [
     {
+      "path": "./packages/app-builder-lib"
+    },
+    {
+      "path": "./packages/builder-util"
+    },
+    {
+      "path": "./packages/builder-util-runtime"
+    },
+    {
+      "path": "./packages/dmg-builder"
+    },
+    {
       "path": "./packages/electron-builder"
+    },
+    {
+      "path": "./packages/electron-publish"
     },
     {
       "path": "./packages/electron-updater"

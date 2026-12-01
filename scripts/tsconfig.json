@@ -1,13 +1,14 @@
 {
   "extends": "../tsconfig-base.json",
   "compilerOptions": {
+    "baseUrl": "../packages",
     "outDir": "out",
     "noUnusedLocals": false,
     "skipLibCheck": true
   },
   "declaration": false,
   "include": [
-    "**/*.ts",
+    "**/*.ts"
   ],
   "exclude": [
     "node_modules",

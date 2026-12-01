@@ -28,7 +28,8 @@
     "../typings/*.d.ts",
     "typings/*.d.ts",
     "src/**/*.ts",
-    "vitest-scripts/*.ts"
+    "vitest-scripts/*.ts",
+    "src/updater/vitest-mock-commonjs.js"
   ],
   "types": ["vitest/globals"],
   "exclude": [

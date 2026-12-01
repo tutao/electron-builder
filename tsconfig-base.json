@@ -1,10 +1,21 @@
 {
   "compilerOptions": {
+    "composite": true,
+    "incremental": true,
+    "paths": {
+      "app-builder-lib/*": ["app-builder-lib/src/*"],
+      "builder-util/*": ["builder-util/src/*"],
+      "builder-util-runtime/*": ["builder-util-runtime/src/*"],
+      "dmg-builder/*": ["dmg-builder/src/*"],
+      "electron-builder/*": ["electron-builder/src/*"],
+      "electron-publish/*": ["electron-publish/src/*"],
+      "electron-updater/*": ["electron-updater/src/*"]
+    },
     "target": "es2021",
     "module": "CommonJS",
     "esModuleInterop": false,
     "forceConsistentCasingInFileNames": true,
-    "moduleResolution": "node",
+    "moduleResolution": "node10",
     "skipLibCheck": true,
     "strict": true,
     "noUnusedLocals": true,
